@@ -35,6 +35,15 @@ Copy `.env.example` only as a reference for the required variable names. The app
 - A watchlist saved in the current browser
 - Server-side TMDB proxy so the access token is not sent to visitors' browsers
 
+## Deploy to Vercel
+
+1. Import this public repository in Vercel and keep the project root set to the repository root.
+2. Use the **Other** framework preset. Set the output directory to `public`; leave the build command empty.
+3. Add `TMDB_ACCESS_TOKEN` under **Project Settings → Environment Variables** using a newly rotated TMDB Read Access Token.
+4. Deploy. Vercel serves the static site from `public/` and the `/api/*` serverless function from `api/[...path].js`.
+
+The token is read only by the serverless function. Never add it to frontend code or commit it to GitHub.
+
 ## Credit
 
 Built by **Sayeef Adnan**. Movie data and images are provided by TMDB.

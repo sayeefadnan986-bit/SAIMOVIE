@@ -2,8 +2,9 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveTmdbRoute } from "./lib/tmdb-route.js";
 
-const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
+const root = resolve(fileURLToPath(new URL("./public/", import.meta.url)));
 const port = Number(process.env.PORT || 3000);
 const token = process.env.TMDB_ACCESS_TOKEN;
 const mimeTypes = {
@@ -22,47 +23,6 @@ function sendJson(response, status, body) {
   response.end(JSON.stringify(body));
 }
 
-function tmdbRoute(url) {
-  const { pathname, searchParams } = url;
-  const page = Math.min(500, Math.max(1, Number(searchParams.get("page")) || 1));
-
-  if (pathname === "/api/trending") {
-    return { path: "/trending/movie/week", params: { page } };
-  }
-  if (pathname === "/api/discover") {
-    const genre = searchParams.get("genre");
-    const sort = searchParams.get("sort");
-    const allowedSorts = new Set([
-      "popularity.desc",
-      "vote_average.desc",
-      "primary_release_date.desc",
-    ]);
-    return {
-      path: "/discover/movie",
-      params: {
-        page,
-        sort_by: allowedSorts.has(sort) ? sort : "popularity.desc",
-        ...(genre && /^\d{1,4}$/.test(genre) ? { with_genres: genre } : {}),
-      },
-    };
-  }
-  if (pathname === "/api/search") {
-    const query = searchParams.get("query")?.trim();
-    if (!query || query.length > 120) return { error: "Enter a search term under 120 characters." };
-    return { path: "/search/movie", params: { query, page, include_adult: "false" } };
-  }
-
-  const detailMatch = pathname.match(/^\/api\/movie\/(\d+)(?:\/(credits|videos|recommendations))?$/);
-  if (detailMatch) {
-    const [, id, section] = detailMatch;
-    return {
-      path: `/movie/${id}${section ? `/${section}` : ""}`,
-      params: {},
-    };
-  }
-  return null;
-}
-
 const server = createServer(async (request, response) => {
   const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
 
@@ -74,7 +34,7 @@ const server = createServer(async (request, response) => {
       });
     }
 
-    const route = tmdbRoute(url);
+    const route = resolveTmdbRoute(url.pathname, url.searchParams);
     if (!route) return sendJson(response, 404, { error: "Unknown movie data endpoint." });
     if (route.error) return sendJson(response, 400, { error: route.error });
 
