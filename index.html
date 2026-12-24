@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="description" content="SAIMOVIE — discover movies, explore stories, and build your watchlist." />
+    <title>SAIMOVIE — Find your next favorite</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SAIMOVIE home"><span class="brand-mark">S</span><span>SAI<span class="brand-light">MOVIE</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">হোম</button>
+        <button class="nav-link" data-view="discover">আবিষ্কার</button>
+        <button class="nav-link" data-view="watchlist">আমার তালিকা <span class="watch-count" id="watch-count">0</span></button>
+      </nav>
+      <form class="search-form" id="search-form" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="সিনেমা খুঁজুন..." autocomplete="off" aria-label="সিনেমা খুঁজুন" />
+        <kbd>↵</kbd>
+      </form>
+      <button class="mobile-search" id="mobile-search" aria-label="Search">⌕</button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero" aria-label="Featured movie">
+        <div class="hero-backdrop" id="hero-backdrop"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> SAIMOVIE ORIGINAL DISCOVERY</div>
+          <p class="hero-kicker">আজকের পছন্দ</p>
+          <h1 id="hero-title">আপনার পরের প্রিয় সিনেমাটি<br />খুঁজে নিন</h1>
+          <div class="hero-meta" id="hero-meta"></div>
+          <p class="hero-overview" id="hero-overview">বিশ্বজুড়ে আলোচিত গল্প, দর্শকের রেটিং আর বিস্তারিত তথ্য—সব এক জায়গায়।</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="hero-details">▶ <span>বিস্তারিত দেখুন</span></button>
+            <button class="button button-glass" id="hero-watchlist">＋ <span>আমার তালিকায়</span></button>
+          </div>
+        </div>
+        <div class="hero-credit">পছন্দের গল্প, আপনার পর্দায়</div>
+      </section>
+
+      <div class="page-content">
+        <section class="section" id="results-section">
+          <div class="section-heading">
+            <div><p class="section-kicker" id="section-kicker">আপনার জন্য বাছাই</p><h2 id="section-title">এই সপ্তাহে ট্রেন্ডিং</h2></div>
+            <button class="text-button" id="see-all">সব দেখুন <span>→</span></button>
+          </div>
+          <div class="genre-row" id="genre-row">
+            <button class="genre-chip selected" data-genre="">সব</button>
+            <button class="genre-chip" data-genre="28">অ্যাকশন</button>
+            <button class="genre-chip" data-genre="35">কমেডি</button>
+            <button class="genre-chip" data-genre="18">ড্রামা</button>
+            <button class="genre-chip" data-genre="27">হরর</button>
+            <button class="genre-chip" data-genre="878">সায়েন্স ফিকশন</button>
+            <button class="genre-chip" data-genre="10749">রোম্যান্স</button>
+            <button class="genre-chip" data-genre="53">থ্রিলার</button>
+          </div>
+          <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+          <div class="empty-state hidden" id="empty-state"><span>✦</span><h3>এখানে এখনো কিছু নেই</h3><p>অন্য কিছু খুঁজে দেখুন, অথবা আপনার ওয়াচলিস্টে সিনেমা যোগ করুন।</p></div>
+          <div class="load-more-wrap"><button class="button button-outline hidden" id="load-more">আরও সিনেমা দেখুন</button></div>
+        </section>
+
+        <section class="about-strip">
+          <div class="about-icon">✦</div>
+          <div><p class="section-kicker">আপনার সিনেমা গাইড</p><p><strong>SAIMOVIE</strong> — আপনার পছন্দের গল্প খুঁজে পাওয়ার নতুন ঠিকানা।</p></div>
+          <span class="made-by">Made with care by <strong>Sayeef Adnan</strong></span>
+        </section>
+      </div>
+    </main>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">S</span><span>SAI<span class="brand-light">MOVIE</span></span></a><p>সিনেমা খুঁজুন, গল্পে হারিয়ে যান।</p><p class="copyright">© <span id="year"></span> SAIMOVIE · Made by Sayeef Adnan · Movie data by TMDB</p></footer>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-label="Movie details">
+      <button class="dialog-close" id="dialog-close" aria-label="Close">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
